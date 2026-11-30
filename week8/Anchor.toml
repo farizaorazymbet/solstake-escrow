@@ -1,0 +1,19 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+sol_escrow = "EscW7rXb4LTpSVzVQ8yH9kP2NmF6j3dXcRvAz4TqWnEu"
+
+[programs.devnet]
+sol_escrow = "EscW7rXb4LTpSVzVQ8yH9kP2NmF6j3dXcRvAz4TqWnEu"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npx tsx tests/sol_escrow.ts"

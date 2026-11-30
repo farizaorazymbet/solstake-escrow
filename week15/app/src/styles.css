@@ -1,0 +1,104 @@
+:root {
+  --bg: #0a0a0f;
+  --surface: #14141f;
+  --border: #2a2a3a;
+  --text: #e4e4ec;
+  --muted: #8888aa;
+  --accent: #7c5cff;
+  --ok: #22c55e;
+  --err: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+header h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+header .sub { color: var(--muted); margin-bottom: 1rem; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.panel h2 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.form-grid label { color: var(--muted); font-size: 0.85rem; }
+.form-grid input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.facts { display: grid; gap: 0.5rem; }
+.facts div { display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid var(--border); }
+.facts dt { color: var(--muted); }
+.facts dd { text-align: right; }
+.facts .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.facts a { color: var(--accent); text-decoration: none; }
+
+.info ol { padding-left: 1.25rem; }
+.info li { margin-bottom: 0.5rem; }
+
+.muted { color: var(--muted); text-align: center; margin: 1rem 0; }
+
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.9rem;
+  display: flex; align-items: center; gap: 1rem;
+  animation: slideUp 0.3s ease;
+}
+.toast.ok { background: var(--ok); color: white; }
+.toast.err { background: var(--err); color: white; }
+.toast .x { background: none; border: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+
+@keyframes slideUp { from { transform: translateX(-50%) translateY(1rem); opacity: 0; } }
+
+@media (max-width: 480px) {
+  .form-grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}

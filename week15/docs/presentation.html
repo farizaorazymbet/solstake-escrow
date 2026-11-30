@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolStake Escrow — Demo Day Presentation</title>
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --card: #151524;
+      --border: #2a2a44;
+      --text: #f1f1f7;
+      --muted: #9898b8;
+      --accent: #9945ff;
+      --solana: #14f195;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .slide.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--solana);
+      border: 1px solid rgba(20, 241, 149, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.8rem; margin-bottom: 0.75rem; background: linear-gradient(90deg, #9945ff, #14f195); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { font-size: 2rem; margin-bottom: 1.5rem; color: #fff; }
+    p, li { font-size: 1.15rem; line-height: 1.65; color: var(--text); }
+    .muted { color: var(--muted); }
+    ul, ol { padding-left: 1.5rem; margin-top: 0.75rem; }
+    li { margin-bottom: 0.6rem; }
+    code {
+      background: rgba(153, 69, 255, 0.15);
+      color: #d4b8ff;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.95em;
+    }
+    pre {
+      background: #0d0d17;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: var(--solana);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .box {
+      background: #0f0f1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .box h3 { color: var(--solana); margin-bottom: 0.5rem; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 1rem; }
+    th { color: var(--solana); }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: #0e0e18;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    @media (max-width: 720px) {
+      .slide { padding: 1.5rem; }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="slide active">
+      <span class="tag">Solana Builders · Weeks 8–15</span>
+      <h1>SolStake Escrow</h1>
+      <p class="muted" style="font-size: 1.35rem; margin-bottom: 1.5rem;">Децентрализованный эскроу-сервис для безопасных P2P-сделок на Solana</p>
+      <div class="box">
+        <p><strong>Program ID (Devnet):</strong> <code>EscW7rXb4LTpSVzVQ8yH9kP2NmF6j3dXcRvAz4TqWnEu</code></p>
+        <p style="margin-top: 0.5rem;"><strong>Стек:</strong> Rust · Anchor · SPL Token · TypeScript · React + Wallet Adapter</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="tag">01 · Проблема</span>
+      <h2>Проблема доверия в P2P-сделках</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>Риск покупателя</h3>
+          <p>Перевести оплату заранее страшно — продавец может не отправить товар или не выполнить услугу.</p>
+        </div>
+        <div class="box">
+          <h3>Риск продавца</h3>
+          <p>Отдавать товар или работу без предоплаты рискованно — покупатель может не заплатить.</p>
+        </div>
+      </div>
+      <p style="margin-top: 1.25rem;" class="muted">Обычные сервисы-гаранты берут 5–15% комиссии и требуют доверия человеку.</p>
+    </section>
+
+    <section class="slide">
+      <span class="tag">02 · Решение</span>
+      <h2>Как работает SolStake Escrow</h2>
+      <ol>
+        <li>Покупатель создаёт эскроу и вносит SPL-токены в <code>vault</code> контракта</li>
+        <li>Продавец видит заблокированные средства на блокчейне и выполняет заказ</li>
+        <li>Покупатель подтверждает получение → контракт переводит 99% продавцу и 1% платформе</li>
+        <li>Если возник спор — заранее указанный арбитр делит сумму между сторонами</li>
+        <li>Если срок (<code>deadline</code>) вышел — автовозврат покупателю</li>
+      </ol>
+    </section>
+
+    <section class="slide">
+      <span class="tag">03 · Архитектура</span>
+      <h2>Аккаунты и PDA без приватного ключа</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>EscrowAccount PDA</h3>
+          <p>Seeds: <code>["escrow", buyer, seller, escrow_id]</code></p>
+          <p style="margin-top: 0.5rem;">Хранит адреса сторон, mint токена, сумму, текущий статус, дедлайн и комиссию (<code>100 bps</code>).</p>
+        </div>
+        <div class="box">
+          <h3>Vault PDA</h3>
+          <p>Seeds: <code>["vault", escrow]</code></p>
+          <p style="margin-top: 0.5rem;">SPL Token Account с <code>authority = escrow</code>. Подписать перевод может только сама программа через <code>invoke_signed</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="tag">04 · Жизненный цикл</span>
+      <h2>Статусы и инструкции программы</h2>
+      <pre>Created ──(fund_escrow)──► Funded ──(confirm_delivery)──► Delivered ──(release_funds)──► Completed
+                              │                              │
+                              ├──(open_dispute)──────────────┴──► Disputed ──(resolve_dispute)──► Completed / Refunded
+                              │
+                              ├──(refund)───────────────────────► Refunded
+                              └──(check_deadline)───────────────► Expired</pre>
+    </section>
+
+    <section class="slide">
+      <span class="tag">05 · Безопасность</span>
+      <h2>Арбитраж и защита по дедлайну</h2>
+      <ul>
+        <li><strong>Строгий контроль ролей:</strong> <code>has_one = buyer / seller / arbiter</code> на каждой инструкции</li>
+        <li><strong>Защита от двойного вывода:</strong> статус меняется атомарно в той же транзакции</li>
+        <li><strong>Гибкий арбитраж:</strong> <code>resolve_dispute(buyer_pct)</code> делит токены в любой пропорции 0–100%</li>
+        <li><strong>Таймер защиты:</strong> <code>check_deadline</code> доступен любому после наступления <code>deadline</code></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <span class="tag">06 · Недели 8–15</span>
+      <h2>Этапы разработки проекта</h2>
+      <table>
+        <tr><th>Недели</th><th>Фокус</th></tr>
+        <tr><td>Week 8–9</td><td>Каркас Anchor-программы, PDA-аккаунты, депозит через CPI</td></tr>
+        <tr><td>Week 10–11</td><td>Подтверждение доставки, вывод средств, арбитраж споров</td></tr>
+        <tr><td>Week 12–13</td><td>Комиссия 1%, мультитокен SPL, дедлайны и автовозврат</td></tr>
+        <tr><td>Week 14–15</td><td>Веб-интерфейс (React + Wallet Adapter), сценарий Demo Day, Q&amp;A</td></tr>
+      </table>
+    </section>
+
+    <section class="slide">
+      <span class="tag">07 · Итоги</span>
+      <h2>Готово к демонстрации</h2>
+      <ul>
+        <li>8 инструкций смарт-контракта на Rust / Anchor</li>
+        <li>Тесты полного цикла и спорного сценария на TypeScript</li>
+        <li>Скрипт для прогона на Solana Devnet</li>
+        <li>Веб-приложение с подключением Phantom / Solflare</li>
+      </ul>
+      <p style="margin-top: 1.5rem; color: var(--solana);">Спасибо за внимание! Готов ответить на вопросы.</p>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button id="prev">← Назад</button>
+    <span id="counter" class="muted">1 / 8</span>
+    <button id="next">Вперёд →</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0;
+    const render = () => {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`;
+      document.getElementById('prev').disabled = i === 0;
+      document.getElementById('next').disabled = i === slides.length - 1;
+    };
+    document.getElementById('prev').onclick = () => { if (i > 0) { i--; render(); } };
+    document.getElementById('next').onclick = () => { if (i < slides.length - 1) { i++; render(); } };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { if (i < slides.length - 1) { i++; render(); } }
+      if (e.key === 'ArrowLeft') { if (i > 0) { i--; render(); } }
+    });
+    render();
+  </script>
+</body>
+</html>
